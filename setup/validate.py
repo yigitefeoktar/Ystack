@@ -12,7 +12,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "bytebrew-game-analytics", "confirm-task-understanding", "crazygames-basic-launch",
+    "bytebrew-game-analytics", "codex-qa", "confirm-task-understanding", "crazygames-basic-launch",
     "game-audio-review", "game-deployment", "manage-games-hub", "master-project-manager",
 }
 
@@ -77,7 +77,7 @@ def validate():
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print("Validated 7 skill packages, metadata, relative links, and distribution boundaries.")
+    print(f"Validated {len(EXPECTED)} skill packages, metadata, relative links, and distribution boundaries.")
     return 0
 
 

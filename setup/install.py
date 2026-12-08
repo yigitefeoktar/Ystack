@@ -84,7 +84,7 @@ def install(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", action="append", metavar="NAME",
-                        help="Install only this skill; repeat for several. Default: all seven.")
+                        help="Install only this skill; repeat for several. Default: all skills.")
     parser.add_argument("--skills-dir", default=str(Path.home() / ".agents" / "skills"),
                         help="Destination skill directory (default: ~/.agents/skills).")
     parser.add_argument("--codex-home", default=os.environ.get("CODEX_HOME") or str(Path.home() / ".codex"),

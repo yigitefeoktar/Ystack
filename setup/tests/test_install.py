@@ -30,7 +30,7 @@ class InstallTests(unittest.TestCase):
         self.run_installer("--dry-run", "--agents")
         self.assertEqual(list(self.base.iterdir()), [])
 
-    def test_all_seven_and_support_files_without_global_changes(self):
+    def test_all_skills_and_support_files_without_global_changes(self):
         self.run_installer()
         installed = sorted(p.name for p in self.skills.iterdir())
         expected = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())

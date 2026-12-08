@@ -2,7 +2,7 @@
 
 ## Choose the skills you need
 
-Ystack's workflows are modular. Installing all seven does not make every workflow run on every task. Six support normal description-based selection; Master Project Manager has `allow_implicit_invocation: false` and needs deliberate invocation.
+Ystack's skills activate when their descriptions match the task. Master Project Manager has `allow_implicit_invocation: false` and needs deliberate invocation.
 
 The descriptions guide selection; they are not deterministic event hooks. Match depends on your Codex version, available context, and installed tools. Use the exact `$skill-name` when you want a particular workflow. A chat about editing a skill is not an instruction to carry out its external workflow.
 
@@ -78,6 +78,7 @@ Adopt the parts of the packaged `AGENTS.md` you want. It intentionally prefers:
 
 - A warm, natural, professional tone that stays candid about problems.
 - Plain-language recommendations and ownership of routine technical decisions, with questions focused on outcomes and meaningful tradeoffs.
+- Keep routine tests as they are. In Claude Code on T3, [Codex QA](../skills/codex-qa/SKILL.md) hands interactive testing and diagnosis to GPT-6.2 Sol. Claude favors simple tools and scripts for other work when they can replace computer use.
 - Simple game screens with minimal text.
 - Generated artwork rather than elaborate SVG artwork for game backgrounds/icons.
 - No game title/icon on game-over screens and no native game scrollbars.

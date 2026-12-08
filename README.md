@@ -6,6 +6,7 @@ A collection of Codex and Claude Code skills for building, reviewing, and publis
 
 | Skill | Use it for |
 | --- | --- |
+| [Codex QA](skills/codex-qa/SKILL.md) | Hand interactive tests to GPT-6.2 Sol in T3 and diagnose failures. |
 | [Confirm Task Understanding](skills/confirm-task-understanding/SKILL.md) | Check the plan and resolve important ambiguities before work. |
 | [Game Audio Review](skills/game-audio-review/SKILL.md) | Hear and compare sound effects in a playable preview. |
 | [ByteBrew Game Analytics](skills/bytebrew-game-analytics/SKILL.md) | Add or verify analytics without affecting gameplay. |

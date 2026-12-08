@@ -2,7 +2,7 @@
 
 ## Verified local arrangement
 
-Both Codex and Claude Code are used through T3 Code. Claude's global CLAUDE.md imports the Codex global AGENTS.md. The seven personal Claude skill directories are Windows junctions to the corresponding canonical Codex skill directories. Preserve those links; editing a canonical skill updates both providers. Synced/system/plugin skills are separate and must not be copied into this collection. This records the verified arrangement, not a guarantee about another user's machine.
+Both Codex and Claude Code are used through T3 Code. Claude's global CLAUDE.md imports the Codex global AGENTS.md. Shared personal Claude skill directories are Windows junctions to the corresponding canonical Codex skill directories. Preserve those links so editing a canonical skill updates both providers. Keep synced, system, and plugin skills separate. Verify the local arrangement when setting up another machine.
 
 ## Runtime decisions
 

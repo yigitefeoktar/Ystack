@@ -49,7 +49,7 @@ An existing global file causes a preflight error unless you also pass `--force`;
 
 ## T3 Code, Codex, and Claude Code
 
-See [T3_SETUP.md](T3_SETUP.md) for the verified shared-source arrangement and current host-specific workflow. [CLAUDE.md](CLAUDE.md) is the Claude adapter: its relative import assumes the default sibling `.claude` and `.codex` homes. Preserve existing Claude instructions and adjust that import for a custom Codex home. Install the seven skill directories in Claude's personal skills directory, or link them to the same canonical sources used by Codex; do not replace existing linked folders blindly. Do not copy the author's synced third-party skills.
+See [T3_SETUP.md](T3_SETUP.md) for the shared setup and T3 workflows. The [Claude adapter](CLAUDE.md) assumes the default sibling `.claude` and `.codex` homes. Preserve existing Claude instructions and adjust the import for a custom Codex home. Install the published skills in Claude's personal skills directory or link them to the canonical Codex copies. Check existing linked folders before replacing them.
 
 `--agents` installs AGENTS.md and its two companion guides, [T3_SETUP.md](T3_SETUP.md) and [YSTACK_MAINTENANCE.md](YSTACK_MAINTENANCE.md). Existing files are backed up with `--force`. It does not overwrite your Claude adapter or install Claude junctions. For Claude-only use, adapt the import to the location of your shared instructions and keep the companion guides alongside them. Invocation syntax and available tools depend on the provider/host; explicit-only manager behavior must also be respected when a host does not enforce Codex YAML metadata.
 
