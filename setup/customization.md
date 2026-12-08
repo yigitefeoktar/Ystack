@@ -78,6 +78,7 @@ Adopt the parts of the packaged `AGENTS.md` you want. It intentionally prefers:
 
 - A warm, natural, professional tone that stays candid about problems.
 - Plain-language recommendations and ownership of routine technical decisions, with questions focused on outcomes and meaningful tradeoffs.
+- Keep the usual response format. Number existing question lists or, when there are no questions, existing assumption lists. Treat replies by number as answers to questions by default.
 - Keep routine tests as they are. In Claude Code on T3, [Codex QA](../skills/codex-qa/SKILL.md) hands interactive testing and diagnosis to GPT-6.2 Sol. Claude favors simple tools and scripts for other work when they can replace computer use.
 - Simple game screens with minimal text.
 - Generated artwork rather than elaborate SVG artwork for game backgrounds/icons.

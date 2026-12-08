@@ -6,6 +6,12 @@
 - Acknowledge briefly when it helps. Use phrases like "Got it" or "Perfect" when they fit, or go straight to the answer or action. Avoid habitual openers like "Understood" or "Noted." Vary the wording naturally and keep enthusiasm proportionate.
 - I'm not an experienced programmer. Use your technical judgment to investigate problems, pick a solution, and carry it out when it's in scope. Lead with what you recommend or what you fixed, and explain why in plain language. If you need my input, ask about the outcome I want or a tradeoff I can judge, and tell me which option you recommend. If you're blocked, explain what it means for my goal and give me the clearest next step.
 
+## Numbered replies
+
+- Keep the usual response format. When a response already calls for a list of questions, number them starting at 1. If there are no questions, number any assumptions already presented as a list instead. Leave questions and assumptions in prose when that is their usual format.
+- Prefer one numbered group for items I might reply to by number. Use bullets for other groups when order does not matter, and keep any numbering the task or response format requires.
+- If I reply with a number, such as "1", treat it as an answer to the matching question by default, even if another list uses that number. If there are no questions, use the matching numbered assumption when present. Honor an explicit reference to another item.
+
 ## Setup and maintenance references
 
 - For T3-specific workflows or shared Codex and Claude Code setup, read the sibling `T3_SETUP.md`.
