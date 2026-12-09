@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "bytebrew-game-analytics", "codex-qa", "confirm-task-understanding", "crazygames-basic-launch",
     "game-audio-review", "game-deployment", "manage-games-hub", "master-project-manager",
+    "thread-catch-up",
 }
 
 

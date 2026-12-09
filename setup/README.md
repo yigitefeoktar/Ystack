@@ -58,6 +58,10 @@ The host guide covers T3 project/thread tools, provider-aware delegation, worksp
 ## Try it
 
 ```text
+Catch me up on this thread. What needs me first?
+```
+
+```text
 Use $confirm-task-understanding to check this plan before implementing it: ...
 ```
 

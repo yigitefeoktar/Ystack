@@ -14,5 +14,6 @@ A collection of Codex and Claude Code skills for building, reviewing, and publis
 | [CrazyGames Basic Launch](skills/crazygames-basic-launch/SKILL.md) | Verify the game build, prepare media, and set up a portal draft. |
 | [Manage Games Hub](skills/manage-games-hub/SKILL.md) | Prepare and route a listing update to the configured Games Hub. |
 | [Master Project Manager](skills/master-project-manager/SKILL.md) | Coordinate chats in a game project. Invoke explicitly. |
+| [Thread Catch-Up](skills/thread-catch-up/SKILL.md) | Reconstruct open topics and see which decisions need you first. |
 
 The name is a nod to [Garry Tan's gstack](https://github.com/garrytan/gstack). Ystack is an independent collection, not a fork, port, or affiliated project. It does not include gstack code. See the [MIT license](LICENSE).
