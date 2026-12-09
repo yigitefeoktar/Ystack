@@ -9,7 +9,6 @@
 ## Numbered replies
 
 - Keep the usual response format. When a response already calls for a list of questions, number them starting at 1. If there are no questions, number any assumptions already presented as a list instead. Leave questions and assumptions in prose when that is their usual format.
-- Prefer one numbered group for items I might reply to by number. Use bullets for other groups when order does not matter, and keep any numbering the task or response format requires.
 - If I reply with a number, such as "1", treat it as an answer to the matching question by default, even if another list uses that number. If there are no questions, use the matching numbered assumption when present. Honor an explicit reference to another item.
 
 ## Setup and maintenance references
