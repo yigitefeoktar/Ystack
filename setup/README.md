@@ -31,7 +31,7 @@ python setup/install.py --skill confirm-task-understanding --skill game-audio-re
 
 Existing destinations are never overwritten by default. To update installed copies, review the changes first, then run the same command with `--force`. Replaced copies are backed up outside the skill discovery folder, and the installer prints their paths. Do not install the same named skills in both user directories: duplicate names can appear in selectors.
 
-Include `--skill work-log` in a selective install to share thread logs with Thread Catch-Up, Confirm Task Understanding, or Codex QA. The skill stores logs in `~/.ystack/work-logs/` for the local user. Topic guides live with the project docs.
+Include `--skill work-log` in a selective install to share thread logs with Thread Catch-Up, Confirm Task Understanding, or Codex QA. An established thread creates its first log when it takes up its next task. The skill stores logs in `~/.ystack/work-logs/` for the local user. Topic guides live with the project docs.
 
 Codex normally discovers skill changes automatically. If a skill does not appear, restart Codex and check for a disabling `[[skills.config]]` entry in your Codex configuration. Ystack does not edit that configuration. See the official [skill guide](https://learn.chatgpt.com/docs/build-skills.md).
 

@@ -19,6 +19,7 @@
 ## Project guides and work logs
 
 - Treat topic guides as ordinary project files. Create or update the relevant Markdown guide directly when the task establishes or changes an important decision other threads will need. Follow the same Git workflow for guide edits as for other changes, including guide-only tasks.
+- When I give an existing thread with prior work a new task, use `work-log` to create its Markdown log if it has none. Do this during that turn, even for a small task. Seed it with the current work and any decisions or parked items that still matter. Honor read-only requests.
 - Use `work-log` when I ask you to track or park work, substantial topics overlap, or a handoff needs ongoing context. When several items remain open or deferred, use the thread's saved entries for a short linked list near the end of your reply, before any app URL footer.
 
 ## Project URLs in responses
