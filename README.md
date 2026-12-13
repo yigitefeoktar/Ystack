@@ -15,5 +15,6 @@ A collection of Codex and Claude Code skills for building, reviewing, and publis
 | [Manage Games Hub](skills/manage-games-hub/SKILL.md) | Prepare and route a listing update to the configured Games Hub. |
 | [Master Project Manager](skills/master-project-manager/SKILL.md) | Coordinate chats in a game project. Invoke explicitly. |
 | [Thread Catch-Up](skills/thread-catch-up/SKILL.md) | Reconstruct open topics and see which decisions need you first. |
+| [Work Log](skills/work-log/SKILL.md) | Save a thread's open work and connect it to durable project guides. |
 
 The name is a nod to [Garry Tan's gstack](https://github.com/garrytan/gstack). Ystack is an independent collection, not a fork, port, or affiliated project. It does not include gstack code. See the [MIT license](LICENSE).

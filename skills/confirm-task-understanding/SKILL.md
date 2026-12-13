@@ -56,4 +56,6 @@ Treat user corrections as explicit instructions and update the interpretation im
 
 After confirmation or a resolving answer, execute the agreed task without reopening settled decisions. Reconfirm significant revisions as above; otherwise ask again only for new consequential uncertainty.
 
+When the user confirms, including by saying “continue,” capture any substantive decisions they accepted or corrected if [Work Log](../work-log/SKILL.md) applies. Update the thread log for ongoing work and the relevant topic guide for durable in-scope decisions. Keep proposals provisional until accepted. A routine confirmation alone needs no new log or guide.
+
 Preserve the user's scope and priorities. Do not add features or change completion criteria during clarification. Distinguish inspected facts from assumptions and unknowns, and never treat silence as approval. Before reporting completion, compare the result with the agreed outcome and identify any unmet conditions honestly.

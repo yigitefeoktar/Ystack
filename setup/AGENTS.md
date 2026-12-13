@@ -16,6 +16,11 @@
 - For T3-specific workflows or shared Codex and Claude Code setup, read the sibling `T3_SETUP.md`.
 - When editing Yigit Efe Oktar's shared instructions or a personal skill published in Ystack, follow the sibling `YSTACK_MAINTENANCE.md` and sync the change in the same task.
 
+## Project guides and work logs
+
+- Treat topic guides as ordinary project files. Create or update the relevant Markdown guide directly when the task establishes or changes an important decision other threads will need. Follow the same Git workflow for guide edits as for other changes, including guide-only tasks.
+- Use `work-log` when I ask you to track or park work, substantial topics overlap, or a handoff needs ongoing context. When several items remain open or deferred, use the thread's saved entries for a short linked list near the end of your reply, before any app URL footer.
+
 ## Project URLs in responses
 
 - In project chats, end the user-facing answer with clickable links only to actual development servers, app previews, or live applications that the agent has worked on, audited, tested, or otherwise handled for that project. Keep including those relevant known app URLs in subsequent answers even when the latest turn made no changes. Merely opening a reference URL does not qualify it for this automatic footer. Do not invent URLs; if no qualifying app URL exists, omit the footer silently.
