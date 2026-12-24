@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship Web Games"
+  short_description: "Turn prototypes into published web games"
+  default_prompt: "Use $ship-web-games to harden this playable prototype for PC and mobile, add ByteBrew and reconstructable replay, and prepare its website and CrazyGames publication."

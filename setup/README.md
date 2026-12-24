@@ -57,6 +57,35 @@ See [T3_SETUP.md](T3_SETUP.md) for the shared setup and T3 workflows. The [Claud
 
 The host guide covers T3 project/thread tools, provider-aware delegation, workspace isolation, inline HTML visuals, shared-browser use, PR linking/watching, and secret handling. It does not grant permission to create chats or activate manager mode merely by installation.
 
+## Add a Windows machine
+
+Ystack supplies the shared instructions and skills. Each machine runs its own T3 host, providers, and project tools. The user-facing T3 label can follow the fleet naming convention, for example `Laptop (Gold)`. Use a hostname such as `laptop-gold` in Windows.
+
+1. Install [T3 Code](https://t3.codes/docs/install), Git, and Python 3.10 or newer on the new host. Install any project runtimes there as needed. Set up [Codex](https://t3.codes/docs/providers-codex) and [Claude Code](https://t3.codes/docs/providers-claude) in **Settings → Providers** and sign in there. Configure the Git author on the new host and verify T3 can make a local commit in a disposable repository.
+2. If the desktop app should open at Windows sign-in, place a shortcut to the installed T3 desktop executable in the current user's Windows Startup folder. Use the [T3 background service](https://t3.codes/docs/background-service) if the host needs to stay reachable with the desktop window closed. At the next normal sign-in, check the app or service is running and can still find Git.
+3. Clone Ystack, then use the same Codex skill location and shared instructions as the other Windows hosts. On a clean install with the default Codex and Claude homes, run the following from the repository root. Check the dry run before installing. On an existing machine, compare conflicts and use a reviewed backup or merge for any local modifications.
+
+   ```powershell
+   python setup/install.py --skills-dir "$HOME/.codex/skills" --agents --dry-run
+   python setup/install.py --skills-dir "$HOME/.codex/skills" --agents
+   ```
+
+4. If the new host has no `~/.claude/CLAUDE.md`, copy [the adapter](CLAUDE.md) there. With an existing file, preserve its contents and add the `@../.codex/AGENTS.md` import once. Adjust the import for custom home locations. Link the installed Ystack skills from Claude's skill directory to the same files Codex reads.
+
+   ```powershell
+   .\setup\link-claude.ps1 -WhatIf
+   .\setup\link-claude.ps1
+   ```
+
+   The helper makes missing junctions and keeps correct existing ones. It stops on a different destination path so you can review the conflict. For custom homes, use `-CodexHome` and `-ClaudeHome`.
+
+5. Install any required plugins, local MCP dependencies, and account connections on the new host. Keep credentials, account state, private endpoint values, and project `.env` files in local configuration. Choose the same project repository on both hosts for Git work.
+6. [Link the environments in T3](https://t3.codes/docs/remote-access#link-another-environment). Choose a reverse link too if threads need to move in both directions. In fresh sessions, verify both providers see a shared skill. For an end-to-end handoff check, move an idle disposable thread with an unpublished commit, an uncommitted edit, and a new file. Confirm the move in the originating thread and verify the conversation and Git changes on arrival. For new work, start directly on the host that should run it. [T3 handoff procedure](https://t3.codes/docs/remote-access#continue-a-thread-on-another-machine)
+
+### Refresh an existing machine
+
+Run `git pull --ff-only` from the local Ystack checkout. Use `--skill NAME` for each skill you want to install or refresh. If those destinations or the shared guides already exist, review their differences and use `--force --dry-run` before a selective `--force` update. Keep machine-specific references such as a private deployment configuration on their own host. Run the junction helper again after installing a new skill and verify it in a fresh session. New public skills require explicit approval under the [maintenance guide](YSTACK_MAINTENANCE.md).
+
 ## Try it
 
 ```text

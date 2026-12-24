@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ideate Web Games"
+  short_description: "Generate concise, gameplay-first web game ideas"
+  default_prompt: "Use $ideate-web-games to give me a short numbered list of strong CrazyGames ideas with a few concrete gameplay sentences about each."

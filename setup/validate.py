@@ -13,7 +13,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "bytebrew-game-analytics", "codex-qa", "confirm-task-understanding", "crazygames-basic-launch",
-    "game-audio-review", "game-deployment", "manage-games-hub", "master-project-manager",
+    "game-audio-review", "game-deployment", "ideate-web-games", "manage-games-hub",
+    "master-project-manager", "prototype-web-games", "ship-web-games", "t3-imagegen",
     "thread-catch-up", "work-log",
 }
 

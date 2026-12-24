@@ -15,6 +15,7 @@
 
 - For T3-specific workflows or shared Codex and Claude Code setup, read the sibling `T3_SETUP.md`.
 - When editing Yigit Efe Oktar's shared instructions or a personal skill published in Ystack, follow the sibling `YSTACK_MAINTENANCE.md` and sync the change in the same task.
+- Get my explicit approval for each new skill before sending it to public Ystack. Name the skills and what will become public. Standing approval covers updates to already-published skills.
 
 ## Project guides and work logs
 

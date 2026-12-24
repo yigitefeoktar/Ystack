@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype Web Games"
+  short_description: "Turn game ideas into polished playable prototypes"
+  default_prompt: "Use $prototype-web-games to turn this game idea into a structured, polished, browser-playtested first version."

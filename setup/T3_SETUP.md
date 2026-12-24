@@ -4,6 +4,12 @@
 
 Both Codex and Claude Code are used through T3 Code. Claude's global CLAUDE.md imports the Codex global AGENTS.md. Shared personal Claude skill directories are Windows junctions to the corresponding canonical Codex skill directories. Preserve those links so editing a canonical skill updates both providers. Keep synced, system, and plugin skills separate. Verify the local arrangement when setting up another machine.
 
+## Add a machine
+
+Use [the Ystack onboarding steps](https://github.com/yigitefeoktar/Ystack/blob/main/setup/README.md#add-a-windows-machine) to give each laptop the same shared instructions and approved skills. Set up T3 startup, provider sign-ins, Git, and any local tool dependencies on that machine. Put credentials and live deployment endpoints in that machine's own configuration.
+
+Link the environments you want to work between. From a linked machine, an agent can start new work on the target in an existing project. Moving an existing thread is a separate operation. Ask for the move in its originating thread and confirm it there on a connected T3 client. Use a disposable Git project for the first handoff and verify the conversation, unpublished commit, tracked edit, and untracked file on arrival. Install per-project dependencies and configure ignored files such as `.env` separately.
+
 ## Runtime decisions
 
 - Ordinary coding needs no T3 orchestration. Use live session contracts as authority; tools can load late. Try a named tool before declaring it absent. Do not probe private app databases or credentials to replace a missing tool.
