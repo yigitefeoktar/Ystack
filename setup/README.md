@@ -79,8 +79,9 @@ Ystack supplies the shared instructions and skills. Each machine runs its own T3
 
    The helper makes missing junctions and keeps correct existing ones. It stops on a different destination path so you can review the conflict. For custom homes, use `-CodexHome` and `-ClaudeHome`.
 
-5. Install any required plugins, local MCP dependencies, and account connections on the new host. Keep credentials, account state, private endpoint values, and project `.env` files in local configuration. Choose the same project repository on both hosts for Git work.
-6. [Link the environments in T3](https://t3.codes/docs/remote-access#link-another-environment). Choose a reverse link too if threads need to move in both directions. In fresh sessions, verify both providers see a shared skill. For an end-to-end handoff check, move an idle disposable thread with an unpublished commit, an uncommitted edit, and a new file. Confirm the move in the originating thread and verify the conversation and Git changes on arrival. For new work, start directly on the host that should run it. [T3 handoff procedure](https://t3.codes/docs/remote-access#continue-a-thread-on-another-machine)
+5. Apply the [conversation and session retention settings](T3_SETUP.md#keep-conversation-and-session-history) to the T3 environment and each provider home. Verify the effective settings before using or migrating existing conversations.
+6. Install any required plugins, local MCP dependencies, and account connections on the new host. Keep credentials, account state, private endpoint values, and project `.env` files in local configuration. Choose the same project repository on both hosts for Git work.
+7. [Link the environments in T3](https://t3.codes/docs/remote-access#link-another-environment). Choose a reverse link too if threads need to move in both directions. In fresh sessions, verify both providers see a shared skill. For an end-to-end handoff check, move an idle disposable thread with an unpublished commit, an uncommitted edit, and a new file. Confirm the move in the originating thread and verify the conversation and Git changes on arrival. For new work, start directly on the host that should run it. [T3 handoff procedure](https://t3.codes/docs/remote-access#continue-a-thread-on-another-machine)
 
 ### Refresh an existing machine
 
