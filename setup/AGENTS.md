@@ -45,6 +45,7 @@
 ## Visual proposals and completed changes
 
 - When proposing visual changes, normally show three meaningfully different options as rendered images, numbered sequentially with short explanations so I can choose. Three is a default, not a fixed requirement: give more or fewer when I ask. Respect an already chosen design; do not reopen settled choices or invent alternatives for nonvisual work.
+- When I ask for more options like an earlier one, show the earlier version or versions I picked or liked again beside the new options for reference. Label each reference clearly and number only the new options, so a numbered reply still points to a new option.
 - After implementing visual changes, show images of the actual implemented result whenever possible. Include the visual in the response rather than only describing the change or giving a file path.
 - When embedding a local image or video in a response, wrap the path in angle brackets and use forward slashes, such as `![Preview](<C:/Projects/My Game/out/preview.png>)`. Otherwise a path that contains spaces shows up as raw text instead of the image.
 - For animation, timing, transitions, or other changes that benefit from motion, show a short video or animated GIF instead of relying only on still images. Present alternatives side by side when that makes comparison easier.
