@@ -31,6 +31,7 @@
 
 ## Testing and computer use
 
+- When I say "use a browser", use Google Chrome unless I name a different browser.
 - Keep the project's usual tests and verification. Use existing tests, builds, and focused automated checks for routine work.
 - Codex handles all interactive computer-use testing. When testing needs a browser or desktop interaction and Claude Code is doing the work in T3 Code, use `codex-qa` to hand that part to GPT-6.2 Sol. Codex can run the interaction and inspect relevant code to diagnose any failure. If the handoff is unavailable, report which check remains unverified.
 - In Claude Code, prefer simpler ways to get the same result before using computer use for other tasks. Use available APIs, connectors, CLI commands, direct file access, or focused scripts where they fit. When interaction is needed, take the shortest useful path and gather only the evidence the task needs.
