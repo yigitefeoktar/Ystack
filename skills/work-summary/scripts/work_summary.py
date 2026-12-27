@@ -55,10 +55,11 @@ def short(dt):
     return dt.astimezone().strftime("%b %d %H:%M")
 
 
-def clip(text, limit):
+def clip(text, limit=0):
+    """Flatten whitespace and drop image embeds. limit 0 keeps the full text."""
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "[image]", text or "")
     text = re.sub(r"\s+", " ", text).strip()
-    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    return text if not limit or len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
 def read_json(path, default):
@@ -180,27 +181,30 @@ def cmd_threads(args):
     for spec in args.project:
         project_id, _, label = spec.partition("=")
         for thread in t3("thread", "list", "--project", project_id, "--json"):
-            if thread.get("parentThreadId") or thread["threadId"] in (args.exclude or []):
+            if thread["threadId"] in (args.exclude or []):
                 continue
             created, updated = parse_time(thread["createdAt"]), parse_time(thread["updatedAt"])
             if updated < since or created > until:
                 continue
             title = thread.get("title") or "(untitled)"
-            if words and not any(w in title.lower() for w in words):
-                continue
             rows.append((updated, created, label or project_id[:8], title, thread))
     rows.sort(key=lambda r: r[0], reverse=True)
-    for updated, created, label, title, thread in rows[: args.limit]:
-        span = "new" if created >= since else "older"
-        runs = run_ordinal(thread.get("latestRunId"))
-        prs = thread.get("pullRequestCount") or 0
-        flags = [thread.get("status", "?"), f"runs {runs}", span]
-        if prs:
-            flags.append(f"PRs {prs}")
+    shown = rows[: args.limit] if args.limit else rows
+    for updated, created, label, title, thread in shown:
+        # "inside": every run falls in the range. "check": some runs may fall outside it,
+        # so run times must be checked before using the thread.
+        span = "inside" if created >= since and updated <= until else "check"
+        flags = [thread.get("status", "?"), f"runs {run_ordinal(thread.get('latestRunId'))}", span]
+        if thread.get("pullRequestCount"):
+            flags.append(f"PRs {thread['pullRequestCount']}")
         if thread.get("settled"):
             flags.append("settled")
-        print(f"{short(updated)} | {label} | {clip(title, 70)} | {', '.join(flags)} | {thread['threadId']}")
-    hidden = len(rows) - min(len(rows), args.limit)
+        if words and any(w in title.lower() for w in words):
+            flags.append("title match")
+        if thread.get("parentThreadId"):
+            flags.append(f"child of {thread['parentThreadId']}")
+        print(f"{short(updated)} | {label} | {clip(title)} | {', '.join(flags)} | {thread['threadId']}")
+    hidden = len(rows) - len(shown)
     print(f"# {len(rows)} threads in range" + (f", {hidden} not shown (raise --limit)" if hidden else ""))
 
 
@@ -210,24 +214,40 @@ def cmd_messages(args):
     runs = {}
     for message in data.get("messages", []):
         ordinal = run_ordinal(message.get("runId"))
-        if ordinal < args.from_run:
+        if ordinal < args.from_run or (args.to_run and ordinal > args.to_run):
             continue
-        entry = runs.setdefault(ordinal, {"user": "", "final": ""})
+        entry = runs.setdefault(ordinal, {"asks": [], "progress": [], "final": ""})
         text = message.get("text") or ""
-        if message.get("role") == "user" and not entry["user"]:
-            entry["user"] = text
-        elif message.get("role") == "assistant" and text.strip():
+        if not text.strip():
+            continue
+        if message.get("role") in ("user", "system"):
+            entry["asks"].append((message.get("role"), text))
+        elif message.get("role") == "assistant":
+            if entry["final"]:
+                entry["progress"].append(entry["final"])
             entry["final"] = text
-    print(f"# {clip(thread.get('title', ''), 80)} | runs {thread.get('runCount', '?')} | "
+    status = thread.get("status", "?")
+    print(f"# {clip(thread.get('title', ''))} | runs {thread.get('runCount', '?')} | status {status} | "
           f"updated {short(parse_time(thread['updatedAt'])) if thread.get('updatedAt') else '?'}")
-    if runs and min(runs) > max(args.from_run, 1):
-        print(f"# earlier runs not in the last {args.max} messages; raise --max if they matter")
+    wanted = range(max(args.from_run, 1), (args.to_run or thread.get("runCount") or 0) + 1)
+    missing = [n for n in wanted if n not in runs]
+    if missing:
+        print(f"# no messages returned for runs {', '.join(map(str, missing[:20]))}"
+              + (" …" if len(missing) > 20 else "") + f" (fetched up to {args.max} messages)")
+    last = max(runs, default=0)
     for ordinal in sorted(runs):
         entry = runs[ordinal]
-        if entry["user"]:
-            print(f"[run {ordinal}] user: {clip(entry['user'], args.chars // 2)}")
+        for role, text in entry["asks"]:
+            print(f"[run {ordinal}] {'user' if role == 'user' else 'trigger'}: {clip(text, args.chars)}")
+        if not entry["asks"]:
+            print(f"[run {ordinal}] trigger: automatic (no message, such as a finished background task)")
+        unfinished = ordinal == last and status in ("running", "starting", "queued", "waiting")
+        if args.all_assistant or unfinished:
+            for text in entry["progress"]:
+                print(f"[run {ordinal}] progress: {clip(text, args.chars)}")
         if entry["final"]:
-            print(f"[run {ordinal}] result: {clip(entry['final'], args.chars)}")
+            label = "latest (run not finished)" if unfinished else "result"
+            print(f"[run {ordinal}] {label}: {clip(entry['final'], args.chars)}")
 
 
 # ---------- digest cache ----------
@@ -271,7 +291,7 @@ def cmd_cache_put(args):
         for key in ("title", "project", "repo"):
             if item.get(key):
                 data[key] = item[key]
-        data["runs"][str(ordinal)] = {"at": item.get("at"), "text": clip(text, 600)}
+        data["runs"][str(ordinal)] = {"at": item.get("at"), "text": text.strip()}
         write_json(path, data)
         count += 1
     print(f"cached {count} run digests")
@@ -352,11 +372,11 @@ def cmd_git(args):
     other = log("--branches", "--remotes", "--not", main) if main else log("--branches", "--remotes")
     print(f"# {repo.name}: {len(shipped)} commits on {main or 'no main ref'}, {len(other)} on other branches")
     for title, lines in (("main", shipped), ("other", other)):
-        for line in lines[: args.limit]:
+        for line in lines[: args.limit] if args.limit else lines:
             sha, date, subject = (line.split("|", 2) + ["", ""])[:3]
-            print(f"{title} {sha} {date} {clip(subject, 100)}")
-        if len(lines) > args.limit:
-            print(f"{title} … {len(lines) - args.limit} more")
+            print(f"{title} {sha} {date} {subject.strip()}")
+        if args.limit and len(lines) > args.limit:
+            print(f"{title} … {len(lines) - args.limit} more (raise --limit)")
     dirty = sh(["git", "-C", str(repo), "status", "--porcelain"]) or ""
     ahead = sh(["git", "-C", str(repo), "rev-list", "--count", "@{u}..HEAD"])
     notes = []
@@ -374,20 +394,48 @@ def cmd_github(args):
         return
     since = parse_time(args.since).date().isoformat()
     until = parse_time(args.until).date().isoformat()
-    out = sh(["gh", "pr", "list", "--repo", args.repo, "--state", "merged", "--limit", "100",
+    out = sh(["gh", "pr", "list", "--repo", args.repo, "--state", "merged", "--limit", "1000",
               "--search", f"merged:{since}..{until}", "--json", "number,title,mergedAt"])
     prs = json.loads(out) if out else None
     if prs is None:
-        print(f"# {args.repo}: PR lookup failed (check gh auth)")
+        print(f"# {args.repo}: PR lookup failed (check gh auth); merged PRs unknown")
     else:
+        # GitHub's merged: filter is by whole days; trim to the exact window.
+        lo, hi = parse_time(args.since), parse_time(args.until)
+        prs = [pr for pr in prs if lo <= parse_time(pr["mergedAt"]) <= hi]
         print(f"# {args.repo}: {len(prs)} PRs merged")
-        for pr in prs[: args.limit]:
-            print(f"PR #{pr['number']} {clip(pr['title'], 90)}")
-    out = sh(["gh", "api", f"repos/{args.repo}/deployments?per_page=100", "--jq",
-              f'[.[] | select(.created_at >= "{iso(parse_time(args.since))}" and .created_at <= "{iso(parse_time(args.until))}")'
-              ' | .environment] | group_by(.) | map("\\(.[0])=\\(length)") | join(", ")'])
-    if out is not None:
-        print(f"# deployments: {out.strip() or 'none recorded'}")
+        for pr in prs:
+            print(f"PR #{pr['number']} {pr['title'].strip()}")
+    lo, hi = parse_time(args.since), parse_time(args.until)
+    found, page = [], 1
+    while True:
+        out = sh(["gh", "api", f"repos/{args.repo}/deployments?per_page=100&page={page}"])
+        if out is None:
+            print("# deployments: lookup failed; deploy counts unknown")
+            return
+        batch = json.loads(out)
+        if not batch:
+            break
+        for dep in batch:
+            if lo <= parse_time(dep["created_at"]) <= hi:
+                found.append(dep)
+        if parse_time(batch[-1]["created_at"]) < lo:
+            break
+        page += 1
+    if not found:
+        print("# deployments: none recorded")
+        return
+    counts = {}
+    for dep in found:
+        env = dep.get("environment") or "unknown"
+        state = "started"
+        if env.lower() == "production":
+            status = sh(["gh", "api", f"repos/{args.repo}/deployments/{dep['id']}/statuses?per_page=1"])
+            latest = json.loads(status) if status else []
+            # "inactive" means a successful deploy that a newer one replaced.
+            state = {"inactive": "success"}.get(latest[0]["state"], latest[0]["state"]) if latest else "no status"
+        counts[(env, state)] = counts.get((env, state), 0) + 1
+    print("# deployments: " + ", ".join(f"{env} {state}={n}" for (env, state), n in sorted(counts.items())))
 
 
 # ---------- reports ----------
@@ -411,16 +459,18 @@ def main():
     p.add_argument("--since", required=True)
     p.add_argument("--until", required=True)
     p.add_argument("--project", action="append", required=True, help="Project ID or ID=Label; repeat")
-    p.add_argument("--grep", action="append", help="Keep titles containing any of these words")
+    p.add_argument("--grep", action="append", help="Flag titles containing any of these words (nothing is dropped)")
     p.add_argument("--exclude", action="append", help="Thread ID to skip, such as the current thread")
-    p.add_argument("--limit", type=int, default=80)
+    p.add_argument("--limit", type=int, default=0, help="0 shows every thread")
     p.set_defaults(func=cmd_threads)
 
-    p = sub.add_parser("messages", help="User asks and final results per run for one local thread")
+    p = sub.add_parser("messages", help="Every request and the final result of each run, in full")
     p.add_argument("--thread", required=True)
     p.add_argument("--from-run", type=int, default=0)
-    p.add_argument("--max", type=int, default=60, help="Latest messages to fetch")
-    p.add_argument("--chars", type=int, default=500, help="Characters kept per result")
+    p.add_argument("--to-run", type=int, default=0, help="Last run to include; 0 means the latest")
+    p.add_argument("--max", type=int, default=100000, help="Latest messages to fetch")
+    p.add_argument("--chars", type=int, default=0, help="Cap per message; 0 keeps full text")
+    p.add_argument("--all-assistant", action="store_true", help="Also print progress messages")
     p.set_defaults(func=cmd_messages)
 
     p = sub.add_parser("cache-get", help="Print cached run digests")
@@ -453,14 +503,13 @@ def main():
     p.add_argument("--since", required=True)
     p.add_argument("--until", required=True)
     p.add_argument("--fetch", action="store_true", help="Fetch remotes first to see other machines' pushes")
-    p.add_argument("--limit", type=int, default=40)
+    p.add_argument("--limit", type=int, default=0, help="0 lists every commit")
     p.set_defaults(func=cmd_git)
 
     p = sub.add_parser("github", help="Merged PRs and deployments via gh")
     p.add_argument("--repo", required=True, help="owner/name")
     p.add_argument("--since", required=True)
     p.add_argument("--until", required=True)
-    p.add_argument("--limit", type=int, default=20)
     p.set_defaults(func=cmd_github)
 
     p = sub.add_parser("report-path", help="Path for a saved Markdown report")
