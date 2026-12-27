@@ -20,5 +20,6 @@ A collection of Codex and Claude Code skills for building, reviewing, and publis
 | [T3 ImageGen](skills/t3-imagegen/SKILL.md) | Generate or edit raster images with Codex ImageGen from T3 Code. |
 | [Thread Catch-Up](skills/thread-catch-up/SKILL.md) | Reconstruct open topics and see which decisions need you first. |
 | [Work Log](skills/work-log/SKILL.md) | Save a thread's open work and connect it to durable project guides. |
+| [Work Summary](skills/work-summary/SKILL.md) | Summarize what got done in an area over a time range, across linked machines. |
 
 The name is a nod to [Garry Tan's gstack](https://github.com/garrytan/gstack). Ystack is an independent collection, not a fork, port, or affiliated project. It does not include gstack code. See the [MIT license](LICENSE).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Summary"
+  short_description: "Summarize T3 work by area and time range across machines"
+  default_prompt: "Use $work-summary to summarize what we did this week across all my machines."

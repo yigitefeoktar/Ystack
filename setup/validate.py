@@ -15,7 +15,7 @@ EXPECTED = {
     "bytebrew-game-analytics", "codex-qa", "confirm-task-understanding", "crazygames-basic-launch",
     "game-audio-review", "game-deployment", "ideate-web-games", "manage-games-hub",
     "master-project-manager", "prototype-web-games", "ship-web-games", "t3-imagegen",
-    "thread-catch-up", "work-log",
+    "thread-catch-up", "work-log", "work-summary",
 }
 
 

@@ -33,6 +33,8 @@ Existing destinations are never overwritten by default. To update installed copi
 
 Include `--skill work-log` in a selective install to share thread logs with Thread Catch-Up, Confirm Task Understanding, or Codex QA. An established thread creates its first log when it takes up its next task. The skill stores logs in `~/.ystack/work-logs/` for the local user. Topic guides live with the project docs.
 
+Work Summary reads threads on every reachable linked machine through T3. Install it on each machine you run it from. It keeps its saved summaries, area names, and last-run times in `~/.ystack/work-summaries/` on that machine, and copies saved areas to linked machines when it can reach them. Its helper script uses the `t3` CLI that T3 Code installs, plus `git` and, optionally, an authenticated `gh` for pull request and deployment counts.
+
 Codex normally discovers skill changes automatically. If a skill does not appear, restart Codex and check for a disabling `[[skills.config]]` entry in your Codex configuration. Ystack does not edit that configuration. See the official [skill guide](https://learn.chatgpt.com/docs/build-skills.md).
 
 ### Personal AGENTS.md
@@ -91,6 +93,10 @@ Run `git pull --ff-only` from the local Ystack checkout. Use `--skill NAME` for 
 
 ```text
 Catch me up on this thread. What needs me first?
+```
+
+```text
+Use $work-summary to summarize what we did on the help menu since November 19.
 ```
 
 ```text
