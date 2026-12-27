@@ -51,6 +51,8 @@ python setup/install.py --agents
 
 An existing global file causes a preflight error unless you also pass `--force`; that creates a backup before replacement. `--codex-home PATH` selects a different destination, otherwise `CODEX_HOME` or `~/.codex` is used. Global `AGENTS.override.md`, if present, can take precedence. See the official [AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md.md).
 
+For Dot handoffs, put the recipient address in a private `DOT.md` beside the installed `AGENTS.md` on each machine that needs it. Keep that file outside the repository and connect an email account in the agent session.
+
 ## T3 Code, Codex, and Claude Code
 
 See [T3_SETUP.md](T3_SETUP.md) for the shared setup and T3 workflows. The [Claude adapter](CLAUDE.md) assumes the default sibling `.claude` and `.codex` homes. Preserve existing Claude instructions and adjust the import for a custom Codex home. Install the published skills in Claude's personal skills directory or link them to the canonical Codex copies. Check existing linked folders before replacing them.

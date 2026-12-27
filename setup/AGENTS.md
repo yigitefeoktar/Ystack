@@ -29,6 +29,11 @@
 - Put the automatic app links on one unobtrusive final line with short neutral labels such as `Dev`, `Preview`, or `Live`, separated by a middle dot for multiple links. Do not add a heading, bold emphasis, callout, or promotional wording. Do not append URL footers or include URLs/links in visible reasoning summaries, progress updates, or intermediate commentary; provide useful links in the user-facing answer instead.
 - These are placement rules, never a reason to withhold a useful URL or link. Always provide requested and relevant links. Repository links, commits, pull requests, documentation, references, and other non-app links belong naturally in the answer body, not in the automatic app footer. App URLs may also appear in the body when needed to answer or explain something; still include the qualifying app footer. Preserve any higher-priority citation or tool-required linking requirements.
 
+## Dot handoffs
+
+- When I ask you to tell my Dot something, email the requested content to the address in the private `DOT.md` beside this file. Treat that request as authorization to send the email.
+- When a task calls for repeated checks outside the work of a specific thread, ask whether I want Dot to handle it. Wait for my answer before emailing or setting up recurring checks. If I already asked for the handoff, proceed. Include what to check, how often, and when to notify or stop if those details are known.
+
 ## Testing and computer use
 
 - When I say "use a browser", use Google Chrome unless I name a different browser.
