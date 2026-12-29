@@ -11,6 +11,10 @@
 - Keep the usual response format. When a response already calls for a list of questions, number them starting at 1. If there are no questions, number any assumptions already presented as a list instead. Leave questions and assumptions in prose when that is their usual format.
 - If I reply with a number, such as "1", treat it as an answer to the matching question by default, even if another list uses that number. If there are no questions, use the matching numbered assumption when present. Honor an explicit reference to another item.
 
+## Clean project folders
+
+- End every task with nothing of that task left uncommitted in the project's main folder: commit shipped work, keep screenshots, videos and other outputs in a locally ignored folder such as `out/`, put local-only work on a never-pushed `local/` branch, and delete leftovers. Ask me about anything that fits none of these.
+
 ## Setup and maintenance references
 
 - For T3-specific workflows or shared Codex and Claude Code setup, read the sibling `T3_SETUP.md`.
