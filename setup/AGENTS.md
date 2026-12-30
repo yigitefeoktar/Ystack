@@ -33,6 +33,12 @@
 - Put the automatic app links on one unobtrusive final line with short neutral labels such as `Dev`, `Preview`, or `Live`, separated by a middle dot for multiple links. Do not add a heading, bold emphasis, callout, or promotional wording. Do not append URL footers or include URLs/links in visible reasoning summaries, progress updates, or intermediate commentary; provide useful links in the user-facing answer instead.
 - These are placement rules, never a reason to withhold a useful URL or link. Always provide requested and relevant links. Repository links, commits, pull requests, documentation, references, and other non-app links belong naturally in the answer body, not in the automatic app footer. App URLs may also appear in the body when needed to answer or explain something; still include the qualifying app footer. Preserve any higher-priority citation or tool-required linking requirements.
 
+## Direct test links
+
+- Give every project that can support it links that open a specific place directly, such as a level, map, game mode, menu, settings page or results screen, so testing skips the clicks. Projects without them get link support with their next requested change, and every change that adds a new place extends it. Document the link format in a project guide.
+- Keep test-link visits out of analytics and saved progress.
+- When a change touches a place a link can reach, or you ask me to test something, include direct links to those places in the answer body. When a change affects many places, link the few that show it best.
+
 ## Dot handoffs
 
 - When I ask you to tell my Dot something, email the requested content to the address in the private `DOT.md` beside this file. Treat that request as authorization to send the email.
