@@ -37,7 +37,8 @@
 
 - Give every project that can support it links that open a specific place directly, such as a level, map, game mode, menu, settings page or results screen, so testing skips the clicks. Projects without them get link support with their next requested change, and every change that adds a new place extends it. Document the link format in a project guide.
 - Keep test-link visits out of analytics and saved progress.
-- When a change touches a place a link can reach, or you ask me to test something, include direct links to those places in the answer body. When a change affects many places, link the few that show it best.
+- When a change touches a place a link can reach, or you ask me to test something, send one direct link by default: the place where testing should start. Send more only when one link cannot cover what I need to check: one per option I am choosing between, one per new map, level or screen in a batch, one per unrelated place with a visibly different change, or one per thing I asked to test.
+- Never link places the change affects only indirectly, or variations of the same place, such as other difficulties or the loss screen beside the win screen, unless the change is about that variation. Put links in the answer body and label each one when there are several.
 
 ## Dot handoffs
 
