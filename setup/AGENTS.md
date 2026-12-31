@@ -52,6 +52,12 @@
 - Codex handles all interactive computer-use testing. When testing needs a browser or desktop interaction and Claude Code is doing the work in T3 Code, use `codex-qa` to hand that part to GPT-6.2 Sol. Codex can run the interaction and inspect relevant code to diagnose any failure. If the handoff is unavailable, report which check remains unverified.
 - In Claude Code, prefer simpler ways to get the same result before using computer use for other tasks. Use available APIs, connectors, CLI commands, direct file access, or focused scripts where they fit. When interaction is needed, take the shortest useful path and gather only the evidence the task needs.
 
+## Bugs in open-source tools
+
+- When I report a bug in an open-source tool, verify what happens on my installed version and check the project's issues, discussions, pull requests, and release notes. If a release already fixes it, tell me which version to update to. If an open report matches, link it and suggest how to support it.
+- For a new bug, prepare a concise report with the version, platform, reproduction steps, and expected and actual behavior. If a fix is practical and in scope, follow the project's contribution guide and test a focused patch in a separate checkout with disposable data. Tell me what you verified.
+- Ask before publishing an issue, discussion, comment, reaction, fork, or pull request unless I've already asked for that action. Before publishing, remove private details from anything shared and verify the author and committer emails on outgoing GitHub commits use my GitHub noreply address.
+
 ## Game UI design
 
 - Keep game UIs simple and uncluttered. Use minimal, purposeful text; avoid unnecessary headings, explanations, labels, and decorative copy.
