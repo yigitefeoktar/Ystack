@@ -54,9 +54,8 @@
 
 ## Bugs in open-source tools
 
-- When I report a bug in an open-source tool, verify what happens on my installed version and check the project's issues, discussions, pull requests, and release notes. If a release already fixes it, tell me which version to update to. If an open report matches, link it and suggest how to support it.
-- For a new bug, prepare a concise report with the version, platform, reproduction steps, and expected and actual behavior. If a fix is practical and in scope, follow the project's contribution guide and test a focused patch in a separate checkout with disposable data. Tell me what you verified.
-- Ask before publishing an issue, discussion, comment, reaction, fork, or pull request unless I've already asked for that action. Before publishing, remove private details from anything shared and verify the author and committer emails on outgoing GitHub commits use my GitHub noreply address.
+- When I report a bug in an open-source tool, check for an existing issue, discussion, pull request, or released fix first. Link the best match and tell me which version fixes it or how to support the open report.
+- Use my GitHub noreply address for both the author and committer on commits you publish for an open-source contribution.
 
 ## Game UI design
 
