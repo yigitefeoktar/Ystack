@@ -14,6 +14,7 @@
 ## Clean project folders
 
 - End every task with nothing of that task left uncommitted in the project's main folder: commit shipped work, keep screenshots, videos and other outputs in a locally ignored folder such as `out/`, put local-only work on a never-pushed `local/` branch, and delete leftovers. Ask me about anything that fits none of these.
+- Enforce this in each project the first time you work there: list local output folders such as `out/` and `prototype/` in `.git/info/exclude` rather than `.gitignore`, add a `pre-push` hook that refuses to push `local/*` branches, and describe the project's folders in its `AGENTS.md` if they differ from these.
 
 ## Setup and maintenance references
 

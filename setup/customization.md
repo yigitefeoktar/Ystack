@@ -41,7 +41,7 @@ Record actual deployment IDs, production URLs, commands, checks, and limitations
 
 ### ByteBrew and CrazyGames
 
-Use your own accounts and game identities. Put SDK configuration in the appropriate runtime/environment system; do not commit credentials. ByteBrew's reference contains symbolic `WEB_APP_ID` and `WEB_SDK_KEY` examples, not working credentials.
+Use your own accounts and game identities. Put SDK configuration in the appropriate runtime/environment system; do not commit credentials. ByteBrew's reference contains symbolic `WEB_APP_ID` and `WEB_SDK_KEY` examples, not working credentials. The skill keeps the owner's home Wi-Fi out of the data with a Vercel firewall rule; put your own home addresses only in that rule, or use your host's equivalent.
 
 The CrazyGames skill deliberately rechecks official requirements before use. A prepared draft is not a submitted or approved game. The skill retains its review steps and separate requirements for final submission and developer-completed legal fields.
 

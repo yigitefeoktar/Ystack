@@ -25,6 +25,24 @@ Read [references/bytebrew-guide.md](references/bytebrew-guide.md) before integra
 
 If an analytics requirement conflicts with one of these guarantees, preserve the game and reduce analytics detail.
 
+## Record real players only
+
+By default, keep the owner's, agents' and testers' visits out of the data. Decide once per page load whether a visit is recorded. An unrecorded visit never loads the SDK, so it adds no users or sessions either.
+
+- Record only on production hosts listed in one place. Never record local servers, preview deployments, LAN addresses or desktop builds. Keep SDK keys only in the hosting provider's production environment.
+- Skip scripted browsers (`navigator.webdriver`) and every direct test link for the whole visit.
+- Provide a tester mark. `?analytics=off` saves a mark in that browser so it is never recorded until `?analytics=on`. If the game has a data-sharing switch, let it write the same mark. `?analytics=test` records one visit with every event tagged `environment=test`.
+- Exclude the owner's home Wi-Fi by default. On Vercel, add a firewall custom rule that redirects visits to the bare `/` from the home public IPv4 address and IPv6 /64 prefix to `/?analytics=home`. That visit is not recorded and saves nothing on the device, so a guest counts again after leaving the Wi-Fi. Leave test links and `?analytics=` links untouched by the rule. Keep the addresses only in that rule, never in the repository, documentation or responses. Home addresses change, so document how to update the rule. On another host, use its equivalent edge rule.
+- When an agent opens the production site in a browser that is not scripted, such as Claude in Chrome, the T3 preview or a desktop browser, add `?analytics=off`.
+
+## Keep the privacy policy true
+
+If the game has a privacy policy or privacy screen, update it in the same commit as any change to what the game sends or saves: events, fields, cookies, stored data or outside services. If a release platform requires a policy and the game has none, tell the user.
+
+## Record the rules in the project
+
+When this skill adds, changes or audits an integration, write the project's analytics rules into its `AGENTS.md`, or bring them up to date: who is recorded, the `?analytics=off` rule for agents opening the production site, the privacy-policy rule, and a link to the project's analytics guide. Keep the full details (events, exclusions, the home Wi-Fi rule's location, setup) in that guide, such as `docs/analytics.md`.
+
 ## Workflow
 
 ### 1. Inspect before editing
@@ -87,7 +105,7 @@ The adapter should enrich fields, maintain analytics-only counters, bound or dro
 
 ### 6. Verify locally before dashboard work
 
-Test the adapter with a fake transport. Cover disabled, missing and throwing SDKs; idempotent endings; pause-aware duration; counter accuracy; event enrichment; queue pressure; deduplication; and lifecycle transitions.
+Test the adapter with a fake transport. Cover the recording decision for every excluded case; disabled, missing and throwing SDKs; idempotent endings; pause-aware duration; counter accuracy; event enrichment; queue pressure; deduplication; and lifecycle transitions.
 
 Run the existing game, multiplayer and save/load tests, type checking, linting and production build. Review the final diff specifically for gameplay conditions, constants, state mutations, random-number consumption, timing and network authority.
 
@@ -120,5 +138,8 @@ Consider the integration ready only when:
 - authoritative events fire once with correct context;
 - controlled-run counts reconcile or any dashboard delay is explicitly reported;
 - the test/environment tag is present;
+- owner, agent, tester, scripted, test-link and home Wi-Fi visits are not recorded;
+- the privacy policy, when present, matches what the build sends and saves;
+- the project's `AGENTS.md` records its analytics rules;
 - no measurable frame-time or input regression appears;
 - existing unrelated tests and behavior remain unchanged.
