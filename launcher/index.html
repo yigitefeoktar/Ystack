@@ -95,7 +95,7 @@
   <main>
     <header>
       <h1>Ystack Skill Launcher</h1>
-      <p>Copy a skill and paste it in T3 Code. Select the matching entry in T3’s skill picker before sending. Type <code>$</code> to open the picker if needed.</p>
+      <p>Copy a skill and paste it in T3 Code. If it stays as text, use the matching entry in T3’s <code>$</code> skill picker.</p>
     </header>
     <label for="search">Search skills</label>
     <input id="search" type="search" placeholder="Filter by name or description" autocomplete="off">
@@ -152,7 +152,8 @@
       if (!button) return;
       const token = button.dataset.copy;
       if (copiedButton) copiedButton.textContent = "Copy";
-      if (await copySkill(token)) {
+      // T3 leaves an unfinished $name at the end of the composer as text.
+      if (await copySkill(token + " ")) {
         button.textContent = "Copied";
         copiedButton = button;
         status.textContent = `Copied ${token}`;
