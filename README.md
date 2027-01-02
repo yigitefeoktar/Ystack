@@ -1,6 +1,6 @@
 # Ystack
 
-A collection of Codex and Claude Code skills for building, reviewing, and publishing browser games. Browse [the skills](skills/) or see [setup and installation](setup/README.md) for the installer, shared instructions, and T3 Code guidance.
+A collection of Codex and Claude Code skills for building, reviewing, and publishing browser games, plus standalone Windows utilities. Browse [the skills](skills/) or see [setup and installation](setup/README.md) for the installer, shared instructions, and T3 Code guidance.
 
 [Open the skill launcher](https://yigitefeoktar.github.io/Ystack/) to search the published skills and copy them into T3 Code.
 
@@ -23,5 +23,9 @@ A collection of Codex and Claude Code skills for building, reviewing, and publis
 | [Thread Catch-Up](skills/thread-catch-up/SKILL.md) | Reconstruct open topics and see which decisions need you first. |
 | [Work Log](skills/work-log/SKILL.md) | Save a thread's open work and connect it to durable project guides. |
 | [Work Summary](skills/work-summary/SKILL.md) | Summarize what got done in an area over a time range, across linked machines. |
+
+## Windows utilities
+
+- Text Shortcuts adds system-wide shortcuts for grammar, prompt rewriting, and translation in supported text fields. [Windows setup guide](tools/text-shortcuts/README.md)
 
 The name is a nod to [Garry Tan's gstack](https://github.com/garrytan/gstack). Ystack is an independent collection, not a fork, port, or affiliated project. It does not include gstack code. See the [MIT license](LICENSE).
