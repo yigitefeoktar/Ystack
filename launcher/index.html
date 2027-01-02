@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ystack Skill Launcher</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f5f6fa;
+      --panel: #fff;
+      --text: #191f31;
+      --muted: #4c556d;
+      --border: #dce0eb;
+      --accent: #3042a8;
+      --button: #eef0ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #141723;
+        --panel: #1e2232;
+        --text: #ecedfa;
+        --muted: #bdc5db;
+        --border: #363d54;
+        --accent: #c5cbff;
+        --button: #2e3660;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main { width: min(58rem, calc(100% - 2rem)); margin: 3rem auto; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.035em; }
+    header p { margin: .35rem 0 1.45rem; color: var(--muted); }
+    label { display: block; font-weight: 650; margin-bottom: .35rem; }
+    input, button { font: inherit; }
+    input {
+      width: 100%;
+      min-height: 2.75rem;
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      background: var(--panel);
+      color: var(--text);
+      padding: .55rem .8rem;
+    }
+    button {
+      align-self: start;
+      min-width: 4.8rem;
+      min-height: 2.75rem;
+      padding: .4rem .6rem;
+      border: 1px solid transparent;
+      border-radius: .55rem;
+      background: var(--button);
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    button:hover { border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .85rem;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: var(--panel);
+      overflow-wrap: anywhere;
+    }
+    h2 { margin: 0; font-size: 1rem; }
+    li p { margin: .2rem 0; color: var(--muted); font-size: .9rem; }
+    code { display: inline-block; margin-top: .25rem; color: var(--accent); }
+    #status { margin: .45rem 0; min-height: 1.5em; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 40rem) {
+      main { margin-top: 1.35rem; }
+      ul { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ystack Skill Launcher</h1>
+      <p>Copy a skill and paste it in T3 Code. Select the matching entry in T3’s skill picker before sending. Type <code>$</code> to open the picker if needed.</p>
+    </header>
+    <label for="search">Search skills</label>
+    <input id="search" type="search" placeholder="Filter by name or description" autocomplete="off">
+    <p id="status" role="status"></p>
+    <ul id="skills">
+      <!-- YSTACK_SKILLS -->
+    </ul>
+    <noscript>Enable JavaScript for search and one-click copy. The skill names can also be copied manually.</noscript>
+  </main>
+  <script>
+    const search = document.querySelector("#search");
+    const list = document.querySelector("#skills");
+    const cards = [...list.children];
+    const status = document.querySelector("#status");
+    let copiedButton;
+
+    function filterSkills() {
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = !card.textContent.toLowerCase().includes(query);
+        if (!card.hidden) count++;
+      }
+      status.textContent = count === 0 ? "No matching skills" : `${count} ${count === 1 ? "skill" : "skills"}`;
+    }
+
+    async function copySkill(token) {
+      try {
+        await navigator.clipboard.writeText(token);
+        return true;
+      } catch {
+        const field = document.createElement("textarea");
+        const focused = document.activeElement;
+        field.value = token;
+        field.readOnly = true;
+        field.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none";
+        document.body.append(field);
+        try {
+          field.select();
+          field.setSelectionRange(0, token.length);
+          return document.execCommand("copy");
+        } catch {
+          return false;
+        } finally {
+          field.remove();
+          focused?.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    search.addEventListener("input", filterSkills);
+    list.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-copy]");
+      if (!button) return;
+      const token = button.dataset.copy;
+      if (copiedButton) copiedButton.textContent = "Copy";
+      if (await copySkill(token)) {
+        button.textContent = "Copied";
+        copiedButton = button;
+        status.textContent = `Copied ${token}`;
+      } else {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(button.closest(".skill").querySelector("code"));
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = `Copy ${token} manually`;
+      }
+    });
+    filterSkills();
+  </script>
+</body>
+</html>

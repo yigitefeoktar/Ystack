@@ -2,6 +2,8 @@
 
 A collection of Codex and Claude Code skills for building, reviewing, and publishing browser games. Browse [the skills](skills/) or see [setup and installation](setup/README.md) for the installer, shared instructions, and T3 Code guidance.
 
+[Open the skill launcher](https://yigitefeoktar.github.io/Ystack/) to search the published skills and copy them into T3 Code.
+
 ## Skills
 
 | Skill | Use it for |

@@ -136,6 +136,14 @@ These skills come from a real personal setup. **Games Hub still names the author
 
 Read [customization](customization.md) for project bindings, integration requirements, activation behavior, update/restore instructions, and limitations. The public PC reference omits personal machine endpoints and assigned ports; no credentials or runtime manager notes are included. The other skill files are snapshots of the installed collection; Master Project Manager is included without a workflow redesign.
 
+## Skill launcher
+
+The [skill launcher](https://yigitefeoktar.github.io/Ystack/) is rebuilt on GitHub Pages from the `skills/*/SKILL.md` files on `main`. It lists the published catalog. T3 Code's picker shows which of those skills your current provider has installed and enabled. Open the launcher in a browser or add it to your iPhone Home Screen from Safari's Share menu.
+
+Paste the copied `$skill-name` into T3 Code and select the matching skill from its picker before sending. If the picker does not open on paste, type `$` in the composer to open it. See [T3 Code's composer guide](https://t3.codes/docs/composer#commands-and-skills).
+
+To build a local copy, install the development requirements and run `python setup/build_launcher.py`. Open the generated `out/skill-launcher/index.html`. For local browser testing, you can serve that directory with `python -m http.server --bind 127.0.0.1 --directory out/skill-launcher`.
+
 ## Development
 
 ```sh
